@@ -23,59 +23,8 @@ RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:daa96190-a1b9-91f3-10a9-c9a8eecebbe9@serrig.orts.app
-DTSTAMP:20261203T215700Z
-DTSTART;TZID=Europe/Berlin:20261203T160000
-DTEND;TZID=Europe/Berlin:20261203T180000
-SUMMARY:Küchenzeit für Kinder
-LOCATION:Vereinsforum 
-DESCRIPTION:🎄🍪 Küchenzeit für Kinder – Plätzchenliebe bei den LandFrauen Serrig! 🍪🎄\n Mehl an den Händen\, Plätzchenduft in der Luft und jede Menge Vorfreude auf Weihnachten! ✨\n Wir laden alle kleinen Bäckerinnen und Bäcker ab dem Vorschulalter herzlich zu einem gemütlichen Adventsbacken ein. Gemeinsam mit Ernährungsberaterin Christin Wagner rollen wir den Teig aus\, stechen lustige Weihnachtsmotive aus und verzieren unsere Plätzchen mit bunten Streuseln und Zuckerguss. ⭐🎅\n\n Ein Nachmittag voller Kreativität\, Weihnachtsfreude und leckerer Naschereien wartet auf euch! ❤️\n\n 📅 Donnerstag\, 03. Dezember 2026\n ⏰ 16:00–18:00 Uhr\n 📍 Vereinsforum am Tennisplatz Serrig\n 📩 Verbindliche Anmeldung:\n anmeldungen-lf@serrigverbindet.de\n 📞 Fragen? 06581 / 8272040\n 💶 Die Lebensmittelkosten werden auf die Teilnehmenden umgelegt.\n ℹ️ Weitere Informationen erhaltet ihr nach der Anmeldung per E-Mail.\n Wir freuen uns auf viele kleine Backkünstler und einen duftenden Adventsnachmittag! 🎄💚\n Eure LandFrauen Serrig\nMehr Infos: https://serrig.orts.app/events/a639c3ec-3f58-452b-882a-25cfb59b8cd3
-URL:https://serrig.orts.app/events/a639c3ec-3f58-452b-882a-25cfb59b8cd3
-ATTACH;FMTTYPE=image/jpeg:https://cdn-io-hwemfka5facrcffz.z03.azurefd.net/endpoint/images/45d60885-133f-42b0-a489-f115b272e523
-X-IMAGE-URL:https://cdn-io-hwemfka5facrcffz.z03.azurefd.net/endpoint/images/45d60885-133f-42b0-a489-f115b272e523
-BEGIN:VALARM
-TRIGGER:-PT1H
-ACTION:DISPLAY
-DESCRIPTION:Küchenzeit für Kinder
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:576fcedf-dc24-6049-e060-131d7141e1f8@serrig.orts.app
-DTSTAMP:20261203T215700Z
-DTSTART;TZID=Europe/Berlin:20261203T180000
-DTEND;TZID=Europe/Berlin:20261203T190000
-SUMMARY:Adventsfenster Familie Theisen-Türstig - Römerstr. 38 (stilles Fenster)
-LOCATION:Landfrauen Serrig
-DESCRIPTION:🎄 4. Serriger Adventsfenster 2026 🎄\n Vom 1. bis 24. Dezember öffnen sich an verschiedenen Tagen von 18:00 bis 19:00 Uhr unsere liebevoll gestalteten Adventsfenster.\n Kommt vorbei\, entdeckt die Fenster und genießt mit uns die Vorfreude auf Weihnachten! 🎁\nMehr Infos: https://serrig.orts.app/events/1b53df02-e529-46b0-b396-898f7d54224a
-URL:https://serrig.orts.app/events/1b53df02-e529-46b0-b396-898f7d54224a
-ATTACH;FMTTYPE=image/jpeg:https://cdn-io-hwemfka5facrcffz.z03.azurefd.net/endpoint/images/d6d17262-e62f-4b04-82c6-918c77b4834c
-X-IMAGE-URL:https://cdn-io-hwemfka5facrcffz.z03.azurefd.net/endpoint/images/d6d17262-e62f-4b04-82c6-918c77b4834c
-BEGIN:VALARM
-TRIGGER:-PT1H
-ACTION:DISPLAY
-DESCRIPTION:Adventsfenster Familie Theisen-Türstig - Römerstr. 38 (stilles Fenster)
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:556d03e4-479d-b1f0-6628-849472d92a26@serrig.orts.app
-DTSTAMP:20261203T215700Z
-DTSTART;TZID=Europe/Berlin:20261203T190000
-DTEND;TZID=Europe/Berlin:20261203T213000
-SUMMARY:Yoga -Adventsworkshop 
-LOCATION:Vereinsforum 
-DESCRIPTION:✨ YOGA-ADVENTS-WORKSHOP\n\n Zeit für dich – innehalten\, auftanken\, genießen\n\n Zwischen Weihnachtsvorbereitungen\, Terminen und Alltag bleibt oft wenig Zeit\, um einmal durchzuatmen und bei sich selbst anzukommen.\n\n Unser Advents-Workshop lädt dich ein\, bewusst einen Gang zurückzuschalten und dir eine kleine Auszeit vom vorweihnachtlichen Trubel zu gönnen.\n\n Mit sanften Bewegungseinheiten\, inspirierenden Impulsen zum Jahresrückblick und einem Ausblick auf das kommende Jahr nehmen wir uns Zeit zum Innehalten\, Krafttanken und Einstimmen auf die Weihnachtszeit.\n\n Im Anschluss lassen wir den Abend in gemütlicher Atmosphäre bei Tee\, Punsch oder Glühwein und kleinen weihnachtlichen Leckereien entspannt ausklingen.\n\n **Ein besonderer Adventsabend nur für dich – mit Bewegung\, Inspiration\, Besinnlichkeit und Zeit zum Genießen.** 🕯️✨\n\n 📅 **Donnerstag\, 3. Dezember 2026**\n\n 🕖 **19:00–21:30 Uhr**\n\n 📍 **Vereinsforum (beim Tennisplatz)**\n Festplatz\, Martinusstraße\, Serrig\n\n 💶 **Teilnahmegebühr**\n\n - Mitglieder: 25 €\n - Besucher: 30 €\n\n 📩 **Anmeldung unter:**\n anmeldungen-lf@serrigverbindet.de\nMehr Infos: https://serrig.orts.app/events/97c8ad3a-6381-41f8-9f35-c53339229f5d
-URL:https://serrig.orts.app/events/97c8ad3a-6381-41f8-9f35-c53339229f5d
-ATTACH;FMTTYPE=image/jpeg:https://cdn-io-hwemfka5facrcffz.z03.azurefd.net/endpoint/images/0b475b5c-b989-40cf-a0ea-7b5a4b264ca8
-X-IMAGE-URL:https://cdn-io-hwemfka5facrcffz.z03.azurefd.net/endpoint/images/0b475b5c-b989-40cf-a0ea-7b5a4b264ca8
-BEGIN:VALARM
-TRIGGER:-PT1H
-ACTION:DISPLAY
-DESCRIPTION:Yoga -Adventsworkshop 
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:840e57ab-6775-552f-8699-f342155f1f50@serrig.orts.app
-DTSTAMP:20261203T215700Z
+DTSTAMP:20261204T105556Z
 DTSTART;TZID=Europe/Berlin:20261204T060000
 DTEND;TZID=Europe/Berlin:20261204T110000
 SUMMARY:Abholung Restmüll
@@ -91,7 +40,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:bf569930-3856-7eee-bcf6-8a738522d438@serrig.orts.app
-DTSTAMP:20261203T215700Z
+DTSTAMP:20261204T105556Z
 DTSTART;TZID=Europe/Berlin:20261204T180000
 DTEND;TZID=Europe/Berlin:20261204T190000
 SUMMARY:Adventsfenster Jugendorchester MV Serrig - Proberaum Martinusstr. 27
@@ -108,7 +57,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:843269c9-5983-4007-d45a-da8296a0dd79@serrig.orts.app
-DTSTAMP:20261203T215700Z
+DTSTAMP:20261204T105556Z
 DTSTART;TZID=Europe/Berlin:20261206T180000
 DTEND;TZID=Europe/Berlin:20261206T190000
 SUMMARY:Adventsfenster TUS Serrig - Sportplatz
@@ -125,7 +74,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:37c69f6a-e35a-00d7-7fcb-3a3d379ec39d@serrig.orts.app
-DTSTAMP:20261203T215700Z
+DTSTAMP:20261204T105556Z
 DTSTART;TZID=Europe/Berlin:20261207T150000
 DTEND;TZID=Europe/Berlin:20261207T170000
 SUMMARY:Oldies sind Goldies 
@@ -142,7 +91,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:d5a44fa9-29b1-a0b4-f638-e22b3e1ad117@serrig.orts.app
-DTSTAMP:20261203T215700Z
+DTSTAMP:20261204T105556Z
 DTSTART;TZID=Europe/Berlin:20261207T170000
 DTEND;TZID=Europe/Berlin:20261207T180000
 SUMMARY:Adventsfenster KiTa St. Martin - Römerstr. 1
@@ -159,7 +108,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:7ce7f53b-f214-7603-44b2-452f99302214@serrig.orts.app
-DTSTAMP:20261203T215700Z
+DTSTAMP:20261204T105556Z
 DTSTART;TZID=Europe/Berlin:20261210T180000
 DTEND;TZID=Europe/Berlin:20261210T190000
 SUMMARY:Adventsfenster Familie Leineweber - Losheimer Str. 4 (stilles Fenster)
@@ -176,7 +125,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:46db0d16-d4a6-b29c-0a2f-1b0bdc3d76b7@serrig.orts.app
-DTSTAMP:20261203T215700Z
+DTSTAMP:20261204T105556Z
 DTSTART;TZID=Europe/Berlin:20261211T180000
 DTEND;TZID=Europe/Berlin:20261211T190000
 SUMMARY:Adventsfenster Verein für Freizeitgestaltung - Serriger Jugendclub - Römerstr. 1
@@ -193,7 +142,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:44ef7312-77bb-9362-fbff-e0cedc552fa9@serrig.orts.app
-DTSTAMP:20261203T215700Z
+DTSTAMP:20261204T105556Z
 DTSTART;VALUE=DATE:20261212
 DTEND;VALUE=DATE:20261213
 SUMMARY:Gaudete-Messe Musikverein
@@ -210,7 +159,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:641c1c7b-e407-06dd-6785-0fc094d52919@serrig.orts.app
-DTSTAMP:20261203T215700Z
+DTSTAMP:20261204T105556Z
 DTSTART;TZID=Europe/Berlin:20261213T180000
 DTEND;TZID=Europe/Berlin:20261213T190000
 SUMMARY:Adventsfenster Familie Hallmanns - Domänenstr. 31
@@ -227,7 +176,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:751fe4c1-faf6-119d-23fc-e373ec24f3e9@serrig.orts.app
-DTSTAMP:20261203T215700Z
+DTSTAMP:20261204T105556Z
 DTSTART;TZID=Europe/Berlin:20261216T180000
 DTEND;TZID=Europe/Berlin:20261216T190000
 SUMMARY:Adventsfenster Familie Buchman-Fischer - Vorm Würzberg 35 (stilles Fenster)
@@ -244,7 +193,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:3880fd95-89f9-e850-adbb-6f6cd9055888@serrig.orts.app
-DTSTAMP:20261203T215700Z
+DTSTAMP:20261204T105556Z
 DTSTART;TZID=Europe/Berlin:20261216T190000
 DTEND;TZID=Europe/Berlin:20261216T200000
 SUMMARY:Ortsgemeinderatssitzung
@@ -261,7 +210,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:64dc38d8-7628-825e-fc4e-942eed39a9bc@serrig.orts.app
-DTSTAMP:20261203T215700Z
+DTSTAMP:20261204T105556Z
 DTSTART;TZID=Europe/Berlin:20261217T180000
 DTEND;TZID=Europe/Berlin:20261217T190000
 SUMMARY:Adventsfenster Familie Töllner - Saarsteinstr. 11
@@ -278,7 +227,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:659c2946-4add-23ad-2954-9205ab566a20@serrig.orts.app
-DTSTAMP:20261203T215700Z
+DTSTAMP:20261204T105556Z
 DTSTART;TZID=Europe/Berlin:20261218T060000
 DTEND;TZID=Europe/Berlin:20261218T110000
 SUMMARY:Abholung Restmüll
@@ -294,7 +243,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:4f029f5b-b5f1-14b1-a1b5-cda8b970005e@serrig.orts.app
-DTSTAMP:20261203T215700Z
+DTSTAMP:20261204T105556Z
 DTSTART;TZID=Europe/Berlin:20261218T180000
 DTEND;TZID=Europe/Berlin:20261218T190000
 SUMMARY:Adventsfenster Förderverein Feuerwehr Serrig - Losheimer Str. 28
@@ -311,7 +260,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:6c20e913-6445-b93f-09da-b38d27c544f6@serrig.orts.app
-DTSTAMP:20261203T215700Z
+DTSTAMP:20261204T105556Z
 DTSTART;TZID=Europe/Berlin:20261219T180000
 DTEND;TZID=Europe/Berlin:20261219T190000
 SUMMARY:Adventsfenster Familie Zehren - Bahnhofstr. 37
@@ -328,7 +277,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:de6c71ef-cf36-0fd4-9608-70442567f1d2@serrig.orts.app
-DTSTAMP:20261203T215700Z
+DTSTAMP:20261204T105556Z
 DTSTART;TZID=Europe/Berlin:20261220T180000
 DTEND;TZID=Europe/Berlin:20261220T190000
 SUMMARY:Adventsfenster Familie Lentes - Römerstr. 8 (stilles Fenster)
@@ -345,7 +294,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ea994719-aaa8-aff6-90a7-c76080b8852c@serrig.orts.app
-DTSTAMP:20261203T215700Z
+DTSTAMP:20261204T105556Z
 DTSTART;TZID=Europe/Berlin:20261221T180000
 DTEND;TZID=Europe/Berlin:20261221T190000
 SUMMARY:Adventsfenster Bücherei - Pfarrheim - Hauptstr. 62
@@ -362,7 +311,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e332779a-ae5d-b746-2c83-79b8810b4beb@serrig.orts.app
-DTSTAMP:20261203T215700Z
+DTSTAMP:20261204T105556Z
 DTSTART;TZID=Europe/Berlin:20261222T180000
 DTEND;TZID=Europe/Berlin:20261222T190000
 SUMMARY:Adventsfenster Familie Brandscheit - Bachstr. 4
@@ -379,7 +328,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:84e4d13a-7f1d-fb68-dd95-cece244d2586@serrig.orts.app
-DTSTAMP:20261203T215700Z
+DTSTAMP:20261204T105556Z
 DTSTART;TZID=Europe/Berlin:20261223T060000
 DTEND;TZID=Europe/Berlin:20261223T110000
 SUMMARY:Abholung Altpapier & Gelber Sack
@@ -395,7 +344,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:28c69ca2-e35b-b31e-315f-0fbad80696f7@serrig.orts.app
-DTSTAMP:20261203T215700Z
+DTSTAMP:20261204T105556Z
 DTSTART;TZID=Europe/Berlin:20261223T180000
 DTEND;TZID=Europe/Berlin:20261223T190000
 SUMMARY:Adventsfenster Familie Kallweit - Vorm Würzberg 59
@@ -412,7 +361,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:558c3792-cd2c-6e76-ee0e-cb20dd7aa8f0@serrig.orts.app
-DTSTAMP:20261203T215700Z
+DTSTAMP:20261204T105556Z
 DTSTART;TZID=Europe/Berlin:20261224T180000
 DTEND;TZID=Europe/Berlin:20261224T190000
 SUMMARY:Adventsfenster Kirche St. Martin - Hauptstr. 60 (stilles Fenster)
@@ -429,7 +378,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2ddfcdf9-9a13-0982-94cf-ee66453bdbb5@serrig.orts.app
-DTSTAMP:20261203T215700Z
+DTSTAMP:20261204T105556Z
 DTSTART;TZID=Europe/Berlin:20270120T190000
 DTEND;TZID=Europe/Berlin:20270120T200000
 SUMMARY:Ortsgemeinderatssitzung
@@ -446,7 +395,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c2032028-203b-2106-c821-790b382694f9@serrig.orts.app
-DTSTAMP:20261203T215700Z
+DTSTAMP:20261204T105556Z
 DTSTART;TZID=Europe/Berlin:20270310T190000
 DTEND;TZID=Europe/Berlin:20270310T200000
 SUMMARY:Ortsgemeinderatssitzung
@@ -463,7 +412,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:66900b32-ea5d-56f1-0d07-60612962e4fe@serrig.orts.app
-DTSTAMP:20261203T215700Z
+DTSTAMP:20261204T105556Z
 DTSTART;TZID=Europe/Berlin:20270421T190000
 DTEND;TZID=Europe/Berlin:20270421T200000
 SUMMARY:Ortsgemeinderatssitzung
@@ -480,7 +429,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:3eeb0b46-c0ba-e7a5-c9f7-18f3a31333b7@serrig.orts.app
-DTSTAMP:20261203T215700Z
+DTSTAMP:20261204T105556Z
 DTSTART;TZID=Europe/Berlin:20270616T190000
 DTEND;TZID=Europe/Berlin:20270616T200000
 SUMMARY:Ortsgemeinderatssitzung
@@ -497,7 +446,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:6a3373ad-d1de-21c4-a6c6-3ef84f9296d5@serrig.orts.app
-DTSTAMP:20261203T215700Z
+DTSTAMP:20261204T105556Z
 DTSTART;TZID=Europe/Berlin:20270818T190000
 DTEND;TZID=Europe/Berlin:20270818T200000
 SUMMARY:Ortsgemeinderatssitzung
@@ -514,7 +463,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:417791a8-d6fc-22c8-e80a-d901e29ee078@serrig.orts.app
-DTSTAMP:20261203T215700Z
+DTSTAMP:20261204T105556Z
 DTSTART;TZID=Europe/Berlin:20271020T190000
 DTEND;TZID=Europe/Berlin:20271020T200000
 SUMMARY:Ortsgemeinderatssitzung
