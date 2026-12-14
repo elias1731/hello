@@ -602,7 +602,8 @@
 		function startDeviceReporting() {
 			if (deviceReportInterval) clearInterval(deviceReportInterval);
 			if (!deviceName || !deviceSecret) return;
-			deviceReportInterval = setInterval(() => reportDeviceStatus(false), 5000);
+			// Keep the heartbeat below the Worker 10-second online timeout, with timer-jitter margin.
+			deviceReportInterval = setInterval(() => reportDeviceStatus(false), 8000);
 		}
 
 		// Resolve relative station logos to absolute heyfordy.dev URLs
@@ -812,14 +813,16 @@
 					} catch(e) { handleAirplayData(station, { isPlaying: false }); }
 				} else {
 					if (!audio.src || audio.src === window.location.href || audio.src.startsWith('data:')) return;
-					fetch('https://api.heyfordy.dev/radio?t=' + Date.now()).then(r=>r.json()).then(d => {
+					// Custom stations without an API ID have no Worker metadata endpoint.
+					if (!station.apiId) return;
+					fetch('https://api.heyfordy.dev/radio?station=' + encodeURIComponent(station.apiId)).then(r=>r.json()).then(d => {
 						const sd = d[station.apiId];
 						handleStationData(station, sd);
 					}).catch(() => handleStationData(station, null));
 				}
 			};
 			fetchInfo();
-			metaInterval = setInterval(fetchInfo, station.apiId === 'airplay' ? 5000 : 10000);
+			metaInterval = setInterval(fetchInfo, station.apiId === 'airplay' ? 5000 : 15000);
 		}
 
 		// Process AirPlay metadata payload
