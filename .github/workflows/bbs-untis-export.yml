@@ -1,0 +1,44 @@
+name: BBS WebUntis • Lehrstoff exportieren
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install deps
+        run: pip install requests
+
+      - name: Generate export
+        env:
+          WEBUNTIS_SCHOOL: ${{ secrets.WEBUNTIS_SCHOOL }}
+          WEBUNTIS_USERNAME: ${{ secrets.WEBUNTIS_USERNAME }}
+          WEBUNTIS_PASSWORD: ${{ secrets.WEBUNTIS_PASSWORD }}
+          TXT_PATH: bbs_untis.txt
+        run: python assets/gen_bbs_untis_export.py
+
+      - name: Create / update pre-release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: untis-export
+          name: WebUntis Lehrstoff-Export
+          body: |
+            Automatischer Export der WebUntis Lehrstoffe & Hausaufgaben
+            (01.08.2026 – heute)
+          prerelease: true
+          files: bbs_untis.txt
+          fail_on_unmatched_files: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
