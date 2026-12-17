@@ -886,60 +886,67 @@
 			localStorage.setItem('jf_index', String(currentTrackIndex));
 		}
 
-		function playCurrentTrack(restoreTime = false, startSeconds = 0) {
+		function startTrackPlayback(restoreTime = false, startSeconds = 0) {
 			if (currentTrackIndex < 0 || !queue[currentTrackIndex]) return;
 			const track = queue[currentTrackIndex];
-
-			// UI immediately for snappy feel
 			updateUI();
 
-			// debounce rapid skip clicks
-			clearTimeout(playTimeout);
-			playTimeout = setTimeout(() => {
-				if (playSessionId) reportPlaybackStopped();
+			if (playSessionId) reportPlaybackStopped();
 
-				const url = streamUrlFor(track);
-				if (!url) {
-					console.error('No stream URL for track', track);
-					return;
-				}
+			const url = streamUrlFor(track);
+			if (!url) {
+				console.error('No stream URL for track', track);
+				return;
+			}
 
-				try { audio.pause(); } catch(e) {}
-				audio.src = url;
-				audio.load();
+			try { audio.pause(); } catch(e) {}
+			audio.src = url;
+			audio.load();
 
-				if (restoreTime) {
-					const savedTime = parseFloat(localStorage.getItem('jf_time'));
-					if (savedTime && isFinite(savedTime)) audio.currentTime = savedTime;
-				} else if (startSeconds > 0) {
-					audio.currentTime = startSeconds;
-				}
+			if (restoreTime) {
+				const savedTime = parseFloat(localStorage.getItem('jf_time'));
+				if (savedTime && isFinite(savedTime)) audio.currentTime = savedTime;
+			} else if (startSeconds > 0) {
+				audio.currentTime = startSeconds;
+			}
 
-				const p = audio.play();
-				if (p && p.then) {
-					p.then(() => {
-						isPlaying = true;
-						localStorage.setItem('last_played_context', 'jellyfin');
-						reportPlaybackStart();
-						startProgressReporter();
-						updateUI();
-						updateMediaSession();
-						maybePrefetchNext();
-					}).catch(err => {
-						console.error('play() failed', err);
-						isPlaying = false;
-						updateUI();
-					});
-				} else {
+			const p = audio.play();
+			if (p && p.then) {
+				p.then(() => {
 					isPlaying = true;
+					localStorage.setItem('last_played_context', 'jellyfin');
 					reportPlaybackStart();
 					startProgressReporter();
 					updateUI();
 					updateMediaSession();
 					maybePrefetchNext();
-				}
+				}).catch(err => {
+					console.warn('Playback blocked or interrupted:', err);
+					isPlaying = false;
+					updateUI();
+				});
+			} else {
+				isPlaying = true;
+				reportPlaybackStart();
+				startProgressReporter();
+				updateUI();
+				updateMediaSession();
+				maybePrefetchNext();
+			}
 
-				persistQueue();
+			persistQueue();
+		}
+
+		function playCurrentTrack(restoreTime = false, startSeconds = 0, immediate = false) {
+			if (currentTrackIndex < 0 || !queue[currentTrackIndex]) return;
+			updateUI();
+			clearTimeout(playTimeout);
+			if (immediate) {
+				startTrackPlayback(restoreTime, startSeconds);
+				return;
+			}
+			playTimeout = setTimeout(() => {
+				startTrackPlayback(restoreTime, startSeconds);
 			}, 80);
 		}
 
@@ -978,10 +985,10 @@
 			updateMediaSession();
 		}
 
-		function nextTrack() {
+		function nextTrack(immediate = true) {
 			if (currentTrackIndex < queue.length - 1) {
 				currentTrackIndex++;
-				playCurrentTrack();
+				playCurrentTrack(false, 0, immediate);
 			}
 		}
 
@@ -1100,7 +1107,8 @@
 		function onAudioEnded(e) {
 			if (e && e.target && e.target !== audio) return;
 			if (playSessionId) reportPlaybackStopped();
-			nextTrack();
+			isPlaying = false;
+			nextTrack(true);
 		}
 
 		function onAudioPause(e) {
@@ -1126,6 +1134,20 @@
 		}
 
 		bindAudioElement(audio);
+
+		document.addEventListener('visibilitychange', () => {
+			if (document.visibilityState !== 'visible' || !audio.src) return;
+			const isFinished =
+				audio.ended ||
+				(Number.isFinite(audio.duration) &&
+					audio.duration > 0 &&
+					audio.currentTime >= audio.duration - 0.5);
+			if (isFinished && queue.length && currentTrackIndex < queue.length - 1) {
+				nextTrack(true);
+			}
+			bindMediaSessionHandlers();
+			updateMediaSession();
+		});
 
 		document.addEventListener('keydown', e => {
 			const qModal = document.getElementById('queue-modal');
