@@ -1,5 +1,5 @@
 // define cache namespace
-const CACHE_NAME = 'berichtsheft-pwa-v2';
+const CACHE_NAME = 'berichtsheft-pwa-v3';
 const urlsToCache = [
   './',
   './index.html',
@@ -7,7 +7,6 @@ const urlsToCache = [
   './manifest.json'
 ];
 
-// handle installation phase
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
@@ -15,7 +14,6 @@ self.addEventListener('install', event => {
   );
 });
 
-// handle fetch events for offline fallback
 self.addEventListener('fetch', event => {
   event.respondWith(
     caches.match(event.request)
