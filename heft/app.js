@@ -23,20 +23,21 @@ const dayDraftsMap = new Map();
 
 let authToken = localStorage.getItem('auth_token') || null;
 let currentOffset = 0;
+let currentWeekMeta = { number: null, currentNumber: null, offset: 0 };
 
 const LOCATION_LABELS = {
-  betrieb: 'Betrieb',
-  schule: 'Berufsschule',
-  lehrgang: 'Lehrgang',
+  betrieb: '🛠️ Betrieb',
+  schule: '📚 BBS',
+  lehrgang: '📝 HWK',
 };
 
 const PRESENCE_LABELS = {
-  anwesend: 'Anwesend',
-  krank: 'Arbeitsunfähig',
-  urlaub: 'Urlaub',
+  anwesend: '👤 Anwesend',
+  krank: '🤒 Krank/AU',
+  urlaub: '🏖️ Urlaub',
   sonderurlaub: 'Sonderurlaub',
-  abwesend: 'Abwesend',
-  feiertag: 'Feiertag',
+  abwesend: '🚫 Abwesend',
+  feiertag: '🏡 Feiertag',
 };
 
 const LOCATION_COLORS = {
@@ -95,6 +96,12 @@ function renderData(data) {
   daysContainer.innerHTML = '';
   currentEntriesMap.clear();
   dayDraftsMap.clear();
+
+  currentWeekMeta = {
+    number: data.number || null,
+    currentNumber: data.currentNumber || null,
+    offset: data.offset ?? currentOffset,
+  };
 
   if (currentOffset === 0) {
     weekLabel.textContent = `Aktuelle Woche (KW ${data.week || '?'})`;
@@ -169,17 +176,17 @@ function renderData(data) {
         <div class="mt-4 border-t border-slate-700 pt-3">
           <div class="flex flex-wrap gap-2 mb-2">
             <select data-role="location" data-date="${day.date}" class="bg-slate-700 text-xs rounded-lg px-2 py-1.5 text-white outline-none">
-              <option value="betrieb" ${state.location === 'betrieb' ? 'selected' : ''}>Betrieb</option>
-              <option value="schule" ${state.location === 'schule' ? 'selected' : ''}>Berufsschule</option>
-              <option value="lehrgang" ${state.location === 'lehrgang' ? 'selected' : ''}>Lehrgang</option>
+              <option value="betrieb" ${state.location === 'betrieb' ? 'selected' : ''}>🛠️ Betrieb</option>
+              <option value="schule" ${state.location === 'schule' ? 'selected' : ''}>📚 BBS</option>
+              <option value="lehrgang" ${state.location === 'lehrgang' ? 'selected' : ''}>📝 HWK</option>
             </select>
             <select data-role="presence" data-date="${day.date}" class="bg-slate-700 text-xs rounded-lg px-2 py-1.5 text-white outline-none">
-              <option value="anwesend" ${state.presence === 'anwesend' ? 'selected' : ''}>Anwesend</option>
-              <option value="krank" ${state.presence === 'krank' ? 'selected' : ''}>Arbeitsunfähig</option>
-              <option value="urlaub" ${state.presence === 'urlaub' ? 'selected' : ''}>Urlaub</option>
+              <option value="anwesend" ${state.presence === 'anwesend' ? 'selected' : ''}>👤 Anwesend</option>
+              <option value="krank" ${state.presence === 'krank' ? 'selected' : ''}>🤒 Krank/AU</option>
+              <option value="urlaub" ${state.presence === 'urlaub' ? 'selected' : ''}>🏖️ Urlaub</option>
               <option value="sonderurlaub" ${state.presence === 'sonderurlaub' ? 'selected' : ''}>Sonderurlaub</option>
-              <option value="abwesend" ${state.presence === 'abwesend' ? 'selected' : ''}>Abwesend</option>
-              <option value="feiertag" ${state.presence === 'feiertag' ? 'selected' : ''}>Feiertag</option>
+              <option value="abwesend" ${state.presence === 'abwesend' ? 'selected' : ''}>🚫 Abwesend</option>
+              <option value="feiertag" ${state.presence === 'feiertag' ? 'selected' : ''}>🏡 Feiertag</option>
             </select>
           </div>
 
@@ -202,7 +209,7 @@ function renderData(data) {
             data-role="push"
             data-date="${day.date}"
             class="w-full bg-green-700 hover:bg-green-600 text-white text-sm font-medium py-2 rounded-lg transition disabled:opacity-50"
-          >Ins BLok-Berichtsheft pushen</button>
+          >🔄 • Hochladen / Synchronisieren</button>
           <p data-role="push-status" data-date="${day.date}" class="text-xs text-slate-500 mt-1 hidden"></p>
         </div>
       `;
@@ -214,8 +221,8 @@ function renderData(data) {
         <span class="text-sm bg-blue-900 text-blue-200 py-1 px-3 rounded-full">${day.total || '0h:00min'}</span>
       </div>
       <div class="flex flex-wrap gap-1.5 mb-3">
-        <span class="text-xs ${locCls} py-0.5 px-2 rounded-full">${LOCATION_LABELS[locKey] || day.location || 'Betrieb'}</span>
-        <span class="text-xs ${presCls} py-0.5 px-2 rounded-full">${PRESENCE_LABELS[presKey] || day.presence || 'Anwesend'}</span>
+        <span class="text-xs ${locCls} py-0.5 px-2 rounded-full">${LOCATION_LABELS[locKey] || day.location || '🛠️ Betrieb'}</span>
+        <span class="text-xs ${presCls} py-0.5 px-2 rounded-full">${PRESENCE_LABELS[presKey] || day.presence || '👤 Anwesend'}</span>
       </div>
       <div class="mb-1">
         <h3 class="text-xs uppercase text-slate-400 font-semibold mb-1">Einträge (BLok)</h3>
@@ -414,6 +421,8 @@ async function pushDay(date, btn) {
       body: JSON.stringify({
         date,
         offset: currentOffset,
+        weekNumber: currentWeekMeta.number,
+        number: currentWeekMeta.number,
         activities: activities.length
           ? activities
           : [{ text: PRESENCE_LABELS[state.presence] || state.presence, hours: '8' }],
@@ -430,7 +439,12 @@ async function pushDay(date, btn) {
       setTimeout(() => loadData(), 800);
     } else {
       if (statusEl) {
-        statusEl.textContent = data.error || 'Push fehlgeschlagen';
+        const extra = data.looksLikeLogin
+          ? ' (Session/Login bei BLok fehlgeschlagen)'
+          : data.targetNumber
+            ? ` (Woche ${data.targetNumber})`
+            : '';
+        statusEl.textContent = (data.error || 'Push fehlgeschlagen') + extra;
         statusEl.className = 'text-xs text-red-400 mt-1';
       }
       console.warn('push result', data);
