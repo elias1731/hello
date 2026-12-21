@@ -1,0 +1,115 @@
+name: "Build FordyYTP"
+
+on:
+  schedule:
+    - cron: '0 17 * * *'   # 18:00 CET (UTC+1)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  SWIFTPROTOBUF_VERSION: "1.29.0"
+  SOURCE_REPO: "mrdrvt99/YouProEXTRA"
+  ICON_URL: "https://repo.heyfordy.dev/assets/yt.png"
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: '26.2.0'
+
+      - name: Install Cyan and dependencies
+        run: |
+          pipx install --force https://github.com/SpotCompiled/pyzule-rw/archive/main.zip
+          pipx inject cyan Pillow
+
+      - name: Fetch latest YouProEXTRA release
+        id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          RELEASE=$(gh api "repos/${{ env.SOURCE_REPO }}/releases/latest")
+          ASSET=$(echo "$RELEASE" | jq -r '.assets[] | select(.name | test("\\.ipa$"; "i")) | .browser_download_url' | head -n1)
+          NAME=$(echo "$RELEASE" | jq -r '.assets[] | select(.name | test("\\.ipa$"; "i")) | .name' | head -n1)
+
+          if [ -z "$ASSET" ] || [ "$ASSET" = "null" ]; then
+            echo "::error::No .ipa asset found in latest release"
+            exit 1
+          fi
+
+          # YouTubePlus_21.50.4_6.0.3.ipa → 21.50.4
+          VERSION=$(echo "$NAME" | sed -E 's/^YouTubePlus_([0-9]+\.[0-9]+\.[0-9]+).*/\1/')
+          if [ -z "$VERSION" ]; then
+            echo "::error::Could not parse app version from filename: $NAME"
+            exit 1
+          fi
+
+          TAG="ytp-${VERSION}"
+          OUT_NAME="FordyYT_${VERSION}"
+
+          # skip if tag already exists
+          if gh release view "$TAG" --repo "${{ github.repository }}" &>/dev/null; then
+            echo "Release $TAG already exists – skipping build"
+            echo "skip=true" >> $GITHUB_OUTPUT
+            exit 0
+          fi
+
+          echo "skip=false" >> $GITHUB_OUTPUT
+          echo "ipa_url=$ASSET" >> $GITHUB_OUTPUT
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+          echo "tag=$TAG" >> $GITHUB_OUTPUT
+          echo "out_name=$OUT_NAME" >> $GITHUB_OUTPUT
+          echo "release_name=YouTube+🗿 v${VERSION} ● ${OUT_NAME}.ipa" >> $GITHUB_OUTPUT
+
+      - name: Download IPA
+        if: steps.source.outputs.skip != 'true'
+        run: |
+          wget "${{ steps.source.outputs.ipa_url }}" --no-verbose -O app.ipa
+          if [[ ! -s "app.ipa" ]]; then
+            echo "::error::Downloaded IPA is empty"
+            exit 1
+          fi
+
+      - name: Download App Icon
+        if: steps.source.outputs.skip != 'true'
+        run: |
+          wget "${{ env.ICON_URL }}" --no-verbose -O icon.png
+          if [[ ! -s "icon.png" ]]; then
+            echo "::error::Icon download failed"
+            exit 1
+          fi
+
+      - name: Download SwiftProtobuf
+        if: steps.source.outputs.skip != 'true'
+        run: |
+          wget https://github.com/whoeevee/swift-protobuf/releases/download/${{ env.SWIFTPROTOBUF_VERSION }}/org.swift.protobuf.swiftprotobuf_${{ env.SWIFTPROTOBUF_VERSION }}_iphoneos-arm64.deb
+          echo "SWIFTPROTOBUF_DEB=org.swift.protobuf.swiftprotobuf_${{ env.SWIFTPROTOBUF_VERSION }}_iphoneos-arm64.deb" >> $GITHUB_ENV
+
+      - name: Run Cyan
+        if: steps.source.outputs.skip != 'true'
+        run: |
+          Cyan -i "app.ipa" \
+               -o "${{ steps.source.outputs.out_name }}.ipa" \
+               -f "$SWIFTPROTOBUF_DEB" \
+               -v "${{ steps.source.outputs.version }}" \
+               -n "YouTube+🗿" \
+               -k icon.png \
+               -u -w -s
+
+      - name: Create Pre-Release
+        if: steps.source.outputs.skip != 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.source.outputs.tag }}
+          name: ${{ steps.source.outputs.release_name }}
+          files: ${{ steps.source.outputs.out_name }}.ipa
+          prerelease: true
+          draft: false
+          generate_release_notes: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
