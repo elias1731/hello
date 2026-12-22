@@ -1,0 +1,53 @@
+!
+! Title: VOD DNS filter
+! Description: aio streaming service adblock list (less ads, not 100% filtering)
+! Version: 1.0
+!
+! heyFordy.dev
+!
+! --- Main URLs ---
+||digital.disneyadvertising.com^
+||amazon-adsystem.com^
+||origin.amazon-ads-attestation.com^
+||googlesyndication.com^
+||doubleclick.net^
+||adsafeprotected.com^
+||tremorhub.com^
+||nmrodam.com^
+
+! --- Disney+ ---
+||disneyadvertising.com^
+||conviva.com^
+||bamgrid.com^$dnsrewrite=NXDOMAIN,domain=~playback-certs.bamgrid.com|~disney.api.edge.bamgrid.com
+||adswizz.com^
+||fwmrm.net^
+||freewheel.tv^
+
+! --- Joyn ---
+||sevenonemedia.de^
+||prosiebensat1.com^
+||p7s1.io^
+||smartclip.net^
+||smartclip.de^
+||adition.com^
+||yieldlab.net^
+||ioam.de^
+||ivwbox.de^
+||stroeer.com^
+||m6web.fr^
+
+! --- RTL+ ---
+||ad-alliance.de^
+||rtl-adconnect.com^
+||smartadserver.com^
+||sascdn.com^
+||emsmobile.de^
+||golem.de^
+||n-tv.de^
+||ip-deutschland.de^
+||teads.tv^
+||rubiconproject.com^
+||pubmatic.com^
+||openx.net^
+||appnexus.com^
+||adnxs.com^@@||omniture.walmart.com^|
