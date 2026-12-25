@@ -23,42 +23,8 @@ RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:558c3792-cd2c-6e76-ee0e-cb20dd7aa8f0@serrig.orts.app
-DTSTAMP:20261224T214651Z
-DTSTART;TZID=Europe/Berlin:20261224T180000
-DTEND;TZID=Europe/Berlin:20261224T190000
-SUMMARY:Adventsfenster Kirche St. Martin - Hauptstr. 60 (stilles Fenster)
-LOCATION:Landfrauen Serrig
-DESCRIPTION:🎄 4. Serriger Adventsfenster 2026 🎄\n Vom 1. bis 24. Dezember öffnen sich an verschiedenen Tagen von 18:00 bis 19:00 Uhr unsere liebevoll gestalteten Adventsfenster.\n Kommt vorbei\, entdeckt die Fenster und genießt mit uns die Vorfreude auf Weihnachten! 🎁\nMehr Infos: https://serrig.orts.app/events/ddbeca30-cc0f-42d6-8f2b-236fe864acca
-URL:https://serrig.orts.app/events/ddbeca30-cc0f-42d6-8f2b-236fe864acca
-ATTACH;FMTTYPE=image/jpeg:https://cdn-io-hwemfka5facrcffz.z03.azurefd.net/endpoint/images/d6d17262-e62f-4b04-82c6-918c77b4834c
-X-IMAGE-URL:https://cdn-io-hwemfka5facrcffz.z03.azurefd.net/endpoint/images/d6d17262-e62f-4b04-82c6-918c77b4834c
-BEGIN:VALARM
-TRIGGER:-PT1H
-ACTION:DISPLAY
-DESCRIPTION:Adventsfenster Kirche St. Martin - Hauptstr. 60 (stilles Fenster)
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:6ade1899-9e36-56da-3670-75a839131fab@serrig.orts.app
-DTSTAMP:20261224T214651Z
-DTSTART;TZID=Europe/Berlin:20261224T220000
-DTEND;TZID=Europe/Berlin:20261224T230000
-SUMMARY:🎄 Heiligabend im Serriger Club
-LOCATION:Serriger Club - Römerstraße 1 - 54455 Serrig
-DESCRIPTION:🎄 Heiligabend im Serriger Club – feiern und Gutes tun! ❤️🐾\n Am 24.12. öffnen wir ab 22 Uhr unsere Türen für euch! Lasst uns gemeinsam Weihnachten in gemütlicher Runde ausklingen lassen und dabei etwas Gutes tun. Mit unserer Spendenaktion unterstützen wir das Tierheim Trier und freuen uns über saubere Handtücher\, Decken\, Bettlaken und Kehrschaufeln (bitte keine Kuscheltiere). Ob mit oder ohne Spende – jeder ist herzlich willkommen!\n Wir freuen uns auf euch und einen schönen gemeinsamen Weihnachtsabend! 🎅🏼❤️\n Euer Serriger Club✨\n(Ende offen / geschätzt)\nMehr Infos: https://serrig.orts.app/events/7fc6a2ff-febe-4055-a765-c1dbf2065971
-URL:https://serrig.orts.app/events/7fc6a2ff-febe-4055-a765-c1dbf2065971
-ATTACH;FMTTYPE=image/jpeg:https://cdn-io-hwemfka5facrcffz.z03.azurefd.net/endpoint/images/23e04393-63c8-425d-a56e-f9673d068ff8
-X-IMAGE-URL:https://cdn-io-hwemfka5facrcffz.z03.azurefd.net/endpoint/images/23e04393-63c8-425d-a56e-f9673d068ff8
-BEGIN:VALARM
-TRIGGER:-PT1H
-ACTION:DISPLAY
-DESCRIPTION:🎄 Heiligabend im Serriger Club
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:2ddfcdf9-9a13-0982-94cf-ee66453bdbb5@serrig.orts.app
-DTSTAMP:20261224T214651Z
+DTSTAMP:20261225T020503Z
 DTSTART;TZID=Europe/Berlin:20270120T190000
 DTEND;TZID=Europe/Berlin:20270120T200000
 SUMMARY:Ortsgemeinderatssitzung
@@ -75,7 +41,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c2032028-203b-2106-c821-790b382694f9@serrig.orts.app
-DTSTAMP:20261224T214651Z
+DTSTAMP:20261225T020503Z
 DTSTART;TZID=Europe/Berlin:20270310T190000
 DTEND;TZID=Europe/Berlin:20270310T200000
 SUMMARY:Ortsgemeinderatssitzung
@@ -92,7 +58,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:66900b32-ea5d-56f1-0d07-60612962e4fe@serrig.orts.app
-DTSTAMP:20261224T214651Z
+DTSTAMP:20261225T020503Z
 DTSTART;TZID=Europe/Berlin:20270421T190000
 DTEND;TZID=Europe/Berlin:20270421T200000
 SUMMARY:Ortsgemeinderatssitzung
@@ -109,7 +75,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:3eeb0b46-c0ba-e7a5-c9f7-18f3a31333b7@serrig.orts.app
-DTSTAMP:20261224T214651Z
+DTSTAMP:20261225T020503Z
 DTSTART;TZID=Europe/Berlin:20270616T190000
 DTEND;TZID=Europe/Berlin:20270616T200000
 SUMMARY:Ortsgemeinderatssitzung
@@ -126,7 +92,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:6a3373ad-d1de-21c4-a6c6-3ef84f9296d5@serrig.orts.app
-DTSTAMP:20261224T214651Z
+DTSTAMP:20261225T020503Z
 DTSTART;TZID=Europe/Berlin:20270818T190000
 DTEND;TZID=Europe/Berlin:20270818T200000
 SUMMARY:Ortsgemeinderatssitzung
@@ -143,7 +109,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:417791a8-d6fc-22c8-e80a-d901e29ee078@serrig.orts.app
-DTSTAMP:20261224T214651Z
+DTSTAMP:20261225T020503Z
 DTSTART;TZID=Europe/Berlin:20271020T190000
 DTEND;TZID=Europe/Berlin:20271020T200000
 SUMMARY:Ortsgemeinderatssitzung
