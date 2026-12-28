@@ -1,0 +1,43 @@
+name: "ART Termine → ICS"
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install deps
+        run: pip install requests
+
+      - name: Generate ICS
+        env:
+          ART_ICS_HOME: ${{ secrets.ART_ICS_HOME }}
+          ART_ICS_WORK: ${{ secrets.ART_ICS_WORK }}
+          ICS_PATH: assets/muellkalender.ics
+        run: python assets/gen_muell_ical.py
+
+      - name: Commit if changed
+        run: |
+          git config user.name "🚮 Müll ICS [🤖Bot]"
+          git config user.email "muell-bot@heyfordy.dev"
+          git add assets/muellkalender.ics
+          if git diff --staged --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Updated » muellkalender.ics $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi

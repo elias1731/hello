@@ -2,7 +2,7 @@ name: BBS WebUntis → ICS
 
 on:
   schedule:
-    - cron: "0 * * * *"
+    - cron: "0 0 17 * *"
   workflow_dispatch:
 
 permissions:
@@ -33,12 +33,12 @@ jobs:
 
       - name: Commit if changed
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "🏫 BBS Untis ICS [🤖Bot]"
+          git config user.email "bbs-bot@heyfordy.dev"
           git add assets/bbs.ics
           if git diff --staged --quiet; then
             echo "No changes"
           else
-            git commit -m "chore: update assets/bbs.ics $(date -u +%Y-%m-%dT%H:%MZ)"
+            git commit -m "Updated » assets/bbs.ics $(date -u +%Y-%m-%dT%H:%MZ)"
             git push
           fi
