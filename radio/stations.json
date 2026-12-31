@@ -1,0 +1,164 @@
+[
+  {
+    "id": "sunshine-live",
+    "name": "Sunshine LiVE",
+    "displayName": "SUNSHiNE LiVE",
+    "stream": "https://sunsl.streamabc.net/sunsl-sslsimulcast-mp3-192-4434053",
+    "logo": "https://heyfordy.dev/radio/assets/sunshine.png",
+    "meta": "https://iris-sunshinelive.loverad.io/flow.json?station=3",
+    "type": "sunshine",
+    "isDefault": true
+  },
+  {
+    "id": "sunshine-90s",
+    "name": "Sunshine LiVE • 90s",
+    "displayName": "SUNSHiNE 90s",
+    "stream": "https://sunsl.streamabc.net/sunsl-90er-mp3-192-9697679",
+    "logo": "https://heyfordy.dev/radio/assets/sunshine-90s.png",
+    "meta": "https://iris-sunshinelive.loverad.io/flow.json?station=11",
+    "type": "sunshine",
+    "isDefault": true
+  },
+  {
+    "id": "sunshine-eurodance",
+    "name": "Sunshine Eurodance",
+    "displayName": "SUNSHiNE E.DANCE",
+    "stream": "https://sunsl.streamabc.net/sunsl-eurodance-mp3-192-9832422",
+    "logo": "https://heyfordy.dev/radio/assets/sunshine-eurodance.png",
+    "meta": "https://iris-sunshinelive.loverad.io/flow.json?station=71",
+    "type": "sunshine",
+    "isDefault": true
+  },
+  {
+    "id": "sunshine-classics",
+    "name": "Sunshine Classics",
+    "displayName": "SUNSHiNE CLASSiCS",
+    "stream": "https://sunsl.streamabc.net/sunsl-classics-mp3-192-8423201",
+    "logo": "https://heyfordy.dev/radio/assets/sunshine-classics.png",
+    "meta": "https://iris-sunshinelive.loverad.io/flow.json?station=6",
+    "type": "sunshine",
+    "isDefault": true
+  },
+  {
+    "id": "sunshine-trance",
+    "name": "Sunshine Trance",
+    "displayName": "SUNSHiNE TRANCE",
+    "stream": "https://sunsl.streamabc.net/sunsl-trance-mp3-192-6936250",
+    "logo": "https://heyfordy.dev/radio/assets/sunshine-trance.png",
+    "meta": "https://iris-sunshinelive.loverad.io/flow.json?station=7",
+    "type": "sunshine",
+    "isDefault": true
+  },
+  {
+    "id": "rockantenne",
+    "name": "ROCK ANTENNE",
+    "displayName": "ROCK ANTENNE",
+    "stream": "https://s6-webradio.rockantenne.de/rockantenne/stream/aacp",
+    "logo": "https://heyfordy.dev/radio/assets/rockantenne.png",
+    "meta": "https://rockantenne.de/api/metadata/now",
+    "type": "rockantenne",
+    "isDefault": true
+  },
+  {
+    "id": "radio-bob",
+    "name": "RADiO BOB! • National",
+    "displayName": "RADiO BOB!",
+    "stream": "https://regiocast.streamabc.net/regc-boblivenational-aacplus-64-9280377",
+    "logo": "https://heyfordy.dev/radio/assets/radio-bob.png",
+    "meta": "https://core-search.radioplayer.cloud/276/qp/v4/events/?rpId=3265&callback=cb_events",
+    "type": "radioplayer",
+    "isDefault": true
+  },
+  {
+    "id": "rockland",
+    "name": "Rockland Radio • Trier",
+    "displayName": "Rockland",
+    "stream": "https://rockland.streamabc.net/rock-rockland-mp3-128-4061864",
+    "logo": "https://heyfordy.dev/radio/assets/rockland.png",
+    "meta": "https://core-search.radioplayer.cloud/276/qp/v4/events/?rpId=317&callback=cb_events",
+    "type": "radioplayer",
+    "isDefault": true
+  },
+  {
+    "id": "antenne-trier",
+    "name": "Antenne Trier",
+    "displayName": "Antenne Trier",
+    "stream": "https://stream.radiogroup.de/antenne-trier/mp3-192/",
+    "logo": "https://heyfordy.dev/radio/assets/antenne-trier.png",
+    "meta": "https://antenne-trier.com/?qtproxycall=aHR0cHM6Ly9zdHJlYW0ucmFkaW9ncm91cC5kZS9hbnRlbm5lLXRyaWVyL21wMy0xOTIv&icymetadata=1",
+    "type": "antenne-trier",
+    "isDefault": true
+  },
+  {
+    "id": "eldoradio",
+    "name": "Eldoradio Lëtzebuerg",
+    "displayName": "E L D O",
+    "stream": "https://stream.eldo.lu/data/live/radio/eldo/playlist.m3u8",
+    "logo": "https://heyfordy.dev/radio/assets/eldo.lu.png",
+    "meta": "https://api-mobile.eldo.lu/api/radio",
+    "type": "eldo",
+    "isDefault": true
+  },
+  {
+    "id": "ffh-soundtrack",
+    "name": "FFH SOUNDTRACK",
+    "displayName": "FFH SOUNDTRACK",
+    "stream": "https://mp3.ffh.de/ffhchannels/hqsoundtrack.aac",
+    "logo": "https://heyfordy.dev/radio/assets/ffh-soundtrack.png",
+    "meta": "https://www.ffh.de/update-onair-info?tx_ffhonair_pi2%5Baction%5D=getallsonginfo&tx_ffhonair_pi2%5Bcontroller%5D=Webradio&type=210",
+    "type": "ffh",
+    "isDefault": true
+  },
+  {
+    "id": "rtl-lux",
+    "name": "RTL Lëtzebuerg",
+    "displayName": "RTL.lu",
+    "stream": "https://stream.rtl.lu/data/live/radio/rtl/playlist.m3u8",
+    "logo": "https://heyfordy.dev/radio/assets/rtl.lu.png",
+    "meta": "https://play-api.rtl.lu/v4/radio/radio/on-air",
+    "type": "rtl",
+    "isDefault": true
+  },
+  {
+    "id": "rtl-today",
+    "name": "RTL TODAY RADIO",
+    "displayName": "RTL TODAY",
+    "stream": "https://sc.bce.lu/rtltoday",
+    "logo": "https://heyfordy.dev/radio/assets/rtl-today.lu.png",
+    "meta": "https://api-gate.rtl.lu/on-air/rtltodayradio/tracks?limit=1",
+    "type": "rtl-today",
+    "isDefault": true
+  },
+  {
+    "id": "nrj",
+    "name": "RADIO ENERGY",
+    "displayName": "RADIO NRJ",
+    "stream": "https://frontend.streamonkey.net/energy-digital",
+    "logo": "https://heyfordy.dev/radio/assets/nrj.png",
+    "meta": "https://api.nrjnet.de/webradio/nrj-energy-de/current/national.json",
+    "type": "nrj",
+    "isDefault": true
+  },
+  {
+    "id": "spotify",
+    "name": "Spotify (heyFordy)",
+    "displayName": "Spotify",
+    "stream": "https://vac.heyfordy.dev",
+    "logo": "https://repo.heyfordy.dev/assets/spot.png",
+    "meta": null,
+    "type": "spotify",
+    "isDefault": false
+  },
+  {
+    "id": "airplay",
+    "name": "AirPlay (Lokal)",
+    "displayName": "AirPlay",
+    "stream": "https://lap.heyfordy.dev/stream",
+    "logo": "https://raw.githubusercontent.com/Bitte-ein-Git/ha_repo/refs/heads/development/airplay_web/icon.png",
+    "meta": null,
+    "type": "airplay",
+    "metaUrl": "https://lap.heyfordy.dev/meta",
+    "coverUrl": "https://lap.heyfordy.dev/cover",
+    "isDefault": true
+  }
+]
