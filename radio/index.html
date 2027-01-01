@@ -372,13 +372,22 @@
 		}
 		initApp();
 
-		// Media session handlers
-		if ('mediaSession' in navigator) {
-			navigator.mediaSession.setActionHandler('play', () => { if (audio.paused) togglePlay(); });
-			navigator.mediaSession.setActionHandler('pause', () => { if (!audio.paused) togglePlay(); });
-			navigator.mediaSession.setActionHandler('previoustrack', () => skipPrev());
-			navigator.mediaSession.setActionHandler('nexttrack', () => skipNext());
+		// Media session handlers (iOS: force prev/next station buttons, hide ±10s seek)
+		function setupMediaSessionHandlers() {
+			if (!('mediaSession' in navigator)) return;
+			try {
+				navigator.mediaSession.setActionHandler('play', () => { if (audio.paused) togglePlay(); });
+				navigator.mediaSession.setActionHandler('pause', () => { if (!audio.paused) togglePlay(); });
+				navigator.mediaSession.setActionHandler('previoustrack', () => skipPrev());
+				navigator.mediaSession.setActionHandler('nexttrack', () => skipNext());
+				// Explicitly disable seek controls so iOS Control Center / Lock Screen
+				// shows previous/next track instead of ±10s seek.
+				navigator.mediaSession.setActionHandler('seekbackward', null);
+				navigator.mediaSession.setActionHandler('seekforward', null);
+				navigator.mediaSession.setActionHandler('seekto', null);
+			} catch (e) {}
 		}
+		setupMediaSessionHandlers();
 
 		// Windows transport control listeners
 		if (typeof Windows !== 'undefined') {
@@ -1028,8 +1037,29 @@
 		// Update OS level MediaSession and SMTC metadata
 		function updateMediaSessionNative(t, a, al, i) {
 			if('mediaSession' in navigator) {
-				navigator.mediaSession.metadata = new MediaMetadata({ title: t, artist: a, album: al, duration: Infinity, artwork: [{ src: i || './assets/app.png', sizes: '512x512', type: 'image/png' }] });
+				// duration is not a MediaMetadata field; omitting it + nulling seek
+				// handlers keeps iOS on prev/next station controls for live radio.
+				navigator.mediaSession.metadata = new MediaMetadata({
+					title: t,
+					artist: a,
+					album: al,
+					artwork: [{ src: i || './assets/app.png', sizes: '512x512', type: 'image/png' }]
+				});
 				navigator.mediaSession.playbackState = audio.paused ? "paused" : "playing";
+				// Re-apply handlers: iOS sometimes reverts to seek after metadata updates
+				setupMediaSessionHandlers();
+				// Live radio: avoid advertising a seekable range (iOS ±10s buttons)
+				try {
+					if (typeof navigator.mediaSession.setPositionState === 'function') {
+						navigator.mediaSession.setPositionState({
+							duration: Number.POSITIVE_INFINITY,
+							playbackRate: 1,
+							position: 0
+						});
+					}
+				} catch (e) {
+					// Some WebKit builds reject Infinity — leave position state unset
+				}
 			}
 			
 			if (typeof Windows !== 'undefined') {
